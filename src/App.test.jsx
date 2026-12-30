@@ -17,6 +17,10 @@ beforeEach(() => {
 
 test('renders sections and tracks the active link without IntersectionObserver', () => {
   render(<App />);
+  expect(screen.getByRole('heading', { name: 'The Screening Room' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /my resume/i })).toHaveAttribute(
+    'href', '/Yashwant_Choudhary_Resume.docx'
+  );
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/yashwant choudhary/i);
   expect(screen.getByRole('heading', { name: /featured projects/i })).toBeInTheDocument();
   document.getElementById('contact').getBoundingClientRect = () => ({ top: 2000 });

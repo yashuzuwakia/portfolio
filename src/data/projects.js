@@ -1,5 +1,16 @@
 export const projects = [
   {
+    id: 'the-screening-room',
+    title: 'The Screening Room',
+    category: 'Full Stack',
+    description:
+      'Find a film that fits your mood, favorite genres, streaming subscriptions, and time available. Save picks to a watchlist and discuss films with other viewers.',
+    tags: ['React', 'Node.js', 'Express', 'Prisma', 'PostgreSQL', 'TMDB API'],
+    liveUrl: 'https://the-screening-room-nu.vercel.app/',
+    repoUrl: 'https://github.com/yashuzuwakia/the-screening-room',
+    featured: true,
+  },
+  {
     id: 'video-search',
     title: 'Video Search',
     category: 'API App',

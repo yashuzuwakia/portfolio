@@ -38,7 +38,7 @@ const content = renderToStaticMarkup(
     element('p', null,
       element('a', { href: profile.socials.linkedin }, 'LinkedIn'), ' · ',
       element('a', { href: profile.socials.github }, 'GitHub'), ' · ',
-      element('a', { href: profile.resumeUrl }, 'Resume')
+      element('a', { href: profile.resumeUrl, download: true }, 'Resume (DOCX)')
     )
   )
 );
