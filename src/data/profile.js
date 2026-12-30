@@ -13,7 +13,8 @@ export const profile = {
   email: 'iamyashwantofficial@gmail.com',
   available: true,
   experienceYears: '7+',
-  resumeUrl: '/Yashwant_Choudhary_Resume.docx',
+  resumeUrl: '/Yashwant.pdf',
+  resumeDocxUrl: '/Yashwant_Choudhary_Resume.docx',
   socials: {
     github: 'https://github.com/yashuzuwakia',
     linkedin: 'https://www.linkedin.com/in/iam-yash',

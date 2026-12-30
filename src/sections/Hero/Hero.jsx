@@ -66,11 +66,12 @@ export default function Hero() {
             </Button>
             <Button
               href={profile.resumeUrl}
-              download
+              target="_blank"
+              rel="noopener noreferrer"
               variant="ghost"
               icon={<ArrowUpRightIcon size={18} />}
             >
-              My resume (DOCX)
+              My resume (PDF)
             </Button>
           </div>
 

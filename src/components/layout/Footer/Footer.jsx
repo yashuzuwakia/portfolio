@@ -22,6 +22,7 @@ export default function Footer() {
               {label}
             </a>
           ))}
+          <a href={profile.resumeDocxUrl} download>Resume (DOCX)</a>
         </nav>
 
         <SocialLinks size="sm" />

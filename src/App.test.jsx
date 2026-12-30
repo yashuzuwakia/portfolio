@@ -18,7 +18,8 @@ beforeEach(() => {
 test('renders sections and tracks the active link without IntersectionObserver', () => {
   render(<App />);
   expect(screen.getByRole('heading', { name: 'The Screening Room' })).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: /my resume/i })).toHaveAttribute(
+  expect(screen.getByRole('link', { name: /my resume .*pdf/i })).toHaveAttribute('href', '/Yashwant.pdf');
+  expect(screen.getByRole('link', { name: /resume .*docx/i })).toHaveAttribute(
     'href', '/Yashwant_Choudhary_Resume.docx'
   );
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/yashwant choudhary/i);
