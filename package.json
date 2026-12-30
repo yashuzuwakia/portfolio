@@ -10,13 +10,15 @@
     "url": "https://github.com/yashuzuwakia/portfolio.git"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
+    "start": "vite",
+    "build": "vite build",
     "postbuild": "node scripts/render-static.mjs",
-    "test": "react-scripts test",
+    "test": "vitest run",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build",
-    "icons": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/generate-icons.ps1"
+    "icons": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/generate-icons.ps1",
+    "dev": "vite",
+    "preview": "vite preview"
   },
   "dependencies": {
     "lenis": "^1.1.20",
@@ -24,22 +26,15 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "@testing-library/jest-dom": "^5.17.0",
-    "@testing-library/react": "^13.4.0",
-    "@testing-library/user-event": "^13.5.0",
     "gh-pages": "^6.1.1",
-    "react-scripts": "^5.0.1"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
-  },
-  "jest": {
-    "transformIgnorePatterns": [
-      "node_modules/(?!lenis)"
-    ]
+    "vite": "^8.4.6",
+    "@vitejs/plugin-react": "^6",
+    "vitest": "^4",
+    "jsdom": "^27",
+    "@testing-library/react": "^16",
+    "@testing-library/dom": "^10",
+    "@testing-library/jest-dom": "^6",
+    "@testing-library/user-event": "^14"
   },
   "browserslist": {
     "production": [
@@ -52,5 +47,6 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
-  }
+  },
+  "type": "module"
 }

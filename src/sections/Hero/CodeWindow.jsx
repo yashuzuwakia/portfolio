@@ -17,7 +17,7 @@ export default function CodeWindow() {
           {'{'}
           {'\n'} name: <span className={styles.str}>'{profile.name}'</span>,{'\n'} role:{' '}
           <span className={styles.str}>'{profile.roles[0]}'</span>,{'\n'} experience:{' '}
-          <span className={styles.str}>'7+ years'</span>,{'\n'} stack: [
+          <span className={styles.str}>'{profile.experienceYears} years'</span>,{'\n'} stack: [
           <span className={styles.str}>'React'</span>, <span className={styles.str}>'Node.js'</span>
           , <span className={styles.str}>'Express.js'</span>,{' '}
           <span className={styles.str}>'MongoDB'</span>,{' '}
