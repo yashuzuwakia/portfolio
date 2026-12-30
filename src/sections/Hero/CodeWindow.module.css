@@ -86,9 +86,3 @@
     line-height: 1.75;
   }
 }
-
-[data-theme='light'] .kw { color: #7133aa; }
-[data-theme='light'] .var { color: #154da0; }
-[data-theme='light'] .str { color: #00634e; }
-[data-theme='light'] .num { color: #983d0b; }
-[data-theme='light'] .fn { color: #075c78; }

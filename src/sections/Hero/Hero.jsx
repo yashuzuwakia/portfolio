@@ -10,25 +10,11 @@ export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
 
   useEffect(() => {
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let timer;
-    const update = () => {
-      clearInterval(timer);
-      if (motion.matches) {
-        setRoleIndex(0);
-        return;
-      }
-      timer = setInterval(
-        () => setRoleIndex((index) => (index + 1) % profile.roles.length),
-        ROLE_INTERVAL_MS
-      );
-    };
-    update();
-    motion.addEventListener?.('change', update);
-    return () => {
-      clearInterval(timer);
-      motion.removeEventListener?.('change', update);
-    };
+    const timer = setInterval(
+      () => setRoleIndex((index) => (index + 1) % profile.roles.length),
+      ROLE_INTERVAL_MS
+    );
+    return () => clearInterval(timer);
   }, []);
 
   return (

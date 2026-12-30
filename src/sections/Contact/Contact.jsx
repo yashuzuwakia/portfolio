@@ -19,45 +19,21 @@ const channels = [
   { label: 'LinkedIn', value: 'Connect with me', href: profile.socials.linkedin, Icon: LinkedInIcon },
 ];
 
-export default function Contact({ endpoint = import.meta.env.VITE_CONTACT_ENDPOINT }) {
+export default function Contact() {
   const [form, setForm] = useState(initialForm);
-  const [status, setStatus] = useState('idle');
+  const [sent, setSent] = useState(false);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
-    setStatus('idle');
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = async (event) => {
+  const handleSubmit = (event) => {
     event.preventDefault();
-    if (status === 'sending') return;
-    if (endpoint) {
-      setStatus('sending');
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 15000);
-      try {
-        const response = await fetch(endpoint, {
-          method: 'POST',
-          headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-          body: JSON.stringify(form),
-          signal: controller.signal,
-        });
-        if (!response.ok) throw new Error('Submission rejected');
-        setStatus('accepted');
-        setForm(initialForm);
-      } catch {
-        setStatus('error');
-      } finally {
-        clearTimeout(timeout);
-      }
-      return;
-    }
-
     const subject = encodeURIComponent(`Portfolio enquiry from ${form.name}`);
     const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`);
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
-    setStatus('draft');
+    setSent(true);
   };
 
   return (
@@ -99,7 +75,6 @@ export default function Contact({ endpoint = import.meta.env.VITE_CONTACT_ENDPOI
                 id="name"
                 name="name"
                 autoComplete="name"
-                disabled={status === 'sending'}
                 required
                 placeholder=" "
                 value={form.name}
@@ -113,7 +88,6 @@ export default function Contact({ endpoint = import.meta.env.VITE_CONTACT_ENDPOI
                 name="email"
                 type="email"
                 autoComplete="email"
-                disabled={status === 'sending'}
                 required
                 placeholder=" "
                 value={form.email}
@@ -125,9 +99,7 @@ export default function Contact({ endpoint = import.meta.env.VITE_CONTACT_ENDPOI
               <textarea
                 id="message"
                 name="message"
-                data-lenis-prevent=""
                 rows={5}
-                disabled={status === 'sending'}
                 required
                 placeholder=" "
                 value={form.message}
@@ -135,18 +107,11 @@ export default function Contact({ endpoint = import.meta.env.VITE_CONTACT_ENDPOI
               />
               <label htmlFor="message">Your message</label>
             </div>
-            <Button as="button" type="submit" disabled={status === 'sending'} icon={<SendIcon size={16} />} className={styles.submit}>
-              {status === 'sending' ? 'Sending…' : endpoint ? 'Send message' : 'Open email draft'}
+            <Button as="button" type="submit" icon={<SendIcon size={16} />} className={styles.submit}>
+              Send message
             </Button>
             <p className={styles.note} role="status">
-              {status === 'accepted' && 'Thanks! Your message was submitted.'}
-              {status === 'error' && (
-                <>
-                  Submission could not be confirmed. Try again or email{' '}
-                  <a href={channels[0].href}>{profile.email}</a>.
-                </>
-              )}
-              {status === 'draft' && (
+              {sent && (
                 <>
                   Your mail app should open with the draft. If it didn&apos;t, email me at{' '}
                   <a href={`mailto:${profile.email}`}>{profile.email}</a>.

@@ -14,7 +14,7 @@ export default function About() {
           <Reveal className={styles.portrait}>
             <div className={styles.avatar}>
               {profileImg ? (
-                <img loading="lazy" decoding="async" src={profileImg} alt={profile.name || 'Profile'} />
+                <img src={profileImg} alt={profile.name || 'Profile'} />
               ) : (
                 <span>{profile.initials}</span>
               )}

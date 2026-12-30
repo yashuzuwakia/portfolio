@@ -105,7 +105,6 @@ export default function Navbar({ theme, onToggleTheme }) {
 
         <nav
           id={NAV_ID}
-          data-lenis-prevent=""
           ref={navRef}
           className={`${styles.nav} ${menuOpen ? styles.navOpen : ''}`}
           aria-label="Primary"

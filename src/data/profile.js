@@ -12,9 +12,8 @@ export const profile = {
   location: 'Pune, India',
   email: 'iamyashwantofficial@gmail.com',
   available: true,
-  experienceYears: '7+',
-  resumeUrl: '/Yashwant.pdf',
-  resumeDocxUrl: '/Yashwant_Choudhary_Resume.docx',
+  resumeUrl: `${process.env.PUBLIC_URL || ''}/Yashwant.pdf`,
+  resumeDocxUrl: `${process.env.PUBLIC_URL || ''}/Yashwant_Choudhary_Resume.docx`,
   socials: {
     github: 'https://github.com/yashuzuwakia',
     linkedin: 'https://www.linkedin.com/in/iam-yash',
