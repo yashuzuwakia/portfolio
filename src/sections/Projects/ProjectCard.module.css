@@ -54,18 +54,25 @@
   transform: scale(1.1) rotate(-6deg);
 }
 
-.featured {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  z-index: 1;
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  background: var(--gradient-strong);
-  color: #fff;
-  font-size: 0.72rem;
+.preview {
+  width: 100%;
+  aspect-ratio: 960 / 585;
+  object-fit: cover;
+  border-bottom: 1px solid var(--border);
+}
+
+.study {
+  margin-bottom: 1.25rem;
+}
+
+.study summary {
+  color: var(--accent-2);
   font-weight: 600;
-  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.study p {
+  margin: 0.75rem 0 0;
 }
 
 .body {

@@ -13,9 +13,9 @@ export default function App() {
       <main id="main">
         <Hero />
         <About />
-        <Skills />
-        <Projects />
         <Experience />
+        <Projects />
+        <Skills />
         <Contact />
       </main>
       <Footer />

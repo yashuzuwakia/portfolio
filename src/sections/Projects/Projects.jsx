@@ -1,20 +1,18 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import { projects } from 'data';
 import { Reveal, SectionHeading } from 'components/ui';
 import ProjectCard from './ProjectCard';
 import styles from './Projects.module.css';
 
-const ALL = 'All';
+const filters = {
+  Featured: { title: 'Featured projects', matches: (project) => project.featured },
+  'API projects': { title: 'API projects', matches: (project) => !project.featured },
+  All: { title: 'All projects', matches: () => true },
+};
 
 export default function Projects() {
-  const [filter, setFilter] = useState(ALL);
-
-  const categories = useMemo(
-    () => [ALL, ...new Set(projects.map((project) => project.category))],
-    []
-  );
-
-  const visible = filter === ALL ? projects : projects.filter((p) => p.category === filter);
+  const [filter, setFilter] = useState('Featured');
+  const visible = projects.filter(filters[filter].matches);
 
   return (
     <section id="projects" className="section">
@@ -22,11 +20,11 @@ export default function Projects() {
         <div className={styles.header}>
           <SectionHeading
             eyebrow="Selected work"
-            title="Featured projects"
-            subtitle="A few things I have designed and built recently."
+            title={filters[filter].title}
+            subtitle="Explore the live demos, source code and design decisions."
           />
           <Reveal className={styles.filters} role="group" aria-label="Filter projects">
-            {categories.map((category) => (
+            {Object.keys(filters).map((category) => (
               <button
                 key={category}
                 type="button"

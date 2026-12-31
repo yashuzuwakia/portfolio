@@ -10,6 +10,7 @@ export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     const timer = setInterval(
       () => setRoleIndex((index) => (index + 1) % profile.roles.length),
       ROLE_INTERVAL_MS
@@ -59,6 +60,7 @@ export default function Hero() {
             >
               My resume (PDF)
             </Button>
+            <Button href="#contact" variant="ghost">Contact</Button>
           </div>
 
           <SocialLinks />
@@ -66,8 +68,8 @@ export default function Hero() {
 
         <div className={styles.visual} aria-hidden="true">
           <CodeWindow />
-          <div className={`${styles.chip} ${styles.chipOne}`}>Full Stack</div>
-          <div className={`${styles.chip} ${styles.chipTwo}`}>GenAi & LLM</div>
+          <div className={`${styles.chip} ${styles.chipOne}`}>React + TS</div>
+          <div className={`${styles.chip} ${styles.chipTwo}`}>AI & RAG</div>
         </div>
       </div>
 

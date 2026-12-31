@@ -1,5 +1,5 @@
 import React from 'react';
-import { experience } from 'data';
+import { experience, highlights } from 'data';
 import { Reveal, SectionHeading } from 'components/ui';
 import styles from './Experience.module.css';
 
@@ -22,6 +22,18 @@ export default function Experience() {
             </Reveal>
           ))}
         </ol>
+
+        <div className={styles.highlights}>
+          <SectionHeading eyebrow="Selected contributions" title="Professional highlights" align="center" />
+          <div className={styles.grid}>
+            {highlights.map(({ title, description }) => (
+              <Reveal as="article" key={title} className={styles.card}>
+                <h3>{title}</h3>
+                <p className={styles.description}>{description}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

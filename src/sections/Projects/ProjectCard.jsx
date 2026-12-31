@@ -2,25 +2,34 @@ import React from 'react';
 import { ArrowUpRightIcon, CodeIcon, GitHubIcon } from 'components/ui';
 import styles from './ProjectCard.module.css';
 
+import screening from './screening.jpg';
+import voice from './voice.jpg';
+import nyra from './nyra.jpg';
+
+const screenshots = { 'the-screening-room': screening, 'voicenote-studio': voice, nyra };
 const THUMB_HUES = [262, 190, 320, 150];
 
 export default function ProjectCard({ project, index }) {
+  const screenshot = screenshots[project.id];
   const hue = THUMB_HUES[index % THUMB_HUES.length];
 
   return (
     <article className={styles.card}>
-      <div
-        className={styles.thumb}
-        style={{
-          backgroundImage: `radial-gradient(circle at 25% 20%, hsl(${hue} 90% 65% / 0.55), transparent 60%),
-            radial-gradient(circle at 80% 90%, hsl(${hue + 60} 90% 60% / 0.45), transparent 55%)`,
-        }}
-      >
-        <span className={styles.thumbIcon}>
-          <CodeIcon size={30} />
-        </span>
-        {project.featured && <span className={styles.featured}>Featured</span>}
-      </div>
+      {screenshot ? (
+        <img className={styles.preview} loading="lazy" src={screenshot} alt={project.title + ' interface'} />
+      ) : (
+        <div
+          className={styles.thumb}
+          style={{
+            backgroundImage: `radial-gradient(circle at 25% 20%, hsl(${hue} 90% 65% / 0.55), transparent 60%),
+              radial-gradient(circle at 80% 90%, hsl(${hue + 60} 90% 60% / 0.45), transparent 55%)`,
+          }}
+        >
+          <span className={styles.thumbIcon}>
+            <CodeIcon size={30} />
+          </span>
+        </div>
+      )}
 
       <div className={styles.body}>
         <span className={styles.category}>{project.category}</span>
@@ -32,6 +41,13 @@ export default function ProjectCard({ project, index }) {
             <li key={tag}>{tag}</li>
           ))}
         </ul>
+
+        {project.caseStudy && (
+          <details className={styles.study}>
+            <summary>Case study</summary>
+            <p>{project.caseStudy}</p>
+          </details>
+        )}
 
         <div className={styles.links}>
           {project.liveUrl && (

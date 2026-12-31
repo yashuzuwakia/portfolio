@@ -1,11 +1,12 @@
 export const about = {
   paragraphs: [
-    'I am a Full Stack Software Developer at Dassault Systèmes, building scalable web applications from UI to API. After starting out as a React Developer at Cognizant, I have spent the past few years expanding my full-stack toolkit—and right now, I am actively exploring generative AI and LLM integrations to build smarter web experiences',
-    'Outside of code, I am really good at eating and exploring different kinds of food, and I travel to as many places as I can — I never get bored of either. If you love coding as much as I do, let’s talk and share ideas.',
+    'I’m a software engineer based in Pune, India. At Dassault Systèmes, I work on HomeByMe, a 3D home design platform. I develop interactive features, modernize legacy applications and build tools for global retail clients.',
+    'Beyond frontend development, I build full-stack applications and explore practical uses for AI. I built a RAG-based documentation assistant that answers questions about technical implementation and product features, with links to the relevant guides.',
+    'Outside of work, I enjoy travelling, exploring new places and trying different cuisines.',
   ],
   stats: [
-    { value: '7+', label: 'Years of experience' },
-    { value: '3', label: 'Live API projects' },
-    { value: 'Full', label: 'Stack: front to back' },
+    { value: '7+', label: 'Years in software' },
+    { value: '3D', label: 'Home design tools' },
+    { value: 'RAG', label: 'Documentation assistant' },
   ],
 };

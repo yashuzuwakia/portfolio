@@ -1,14 +1,9 @@
 export const profile = {
   name: 'Yashwant Choudhary',
   initials: 'YC',
-  roles: [
-    'Full Stack Developer',
-    'Software Developer @ Dassault Systèmes',
-    'React Developer',
-    'JavaScript / TypeScript Engineer',
-  ],
+  roles: ['Software Engineer', 'React & TypeScript Developer', 'Full Stack Developer'],
   tagline:
-    'Software Developer at Dassault Systèmes with a strong command of both front-end and back-end development. I ❤ coding and travelling.',
+    'I build interactive web applications and 3D home design experiences at Dassault Systèmes. With over seven years in software development, I specialize in React and TypeScript and build full-stack applications and AI-powered tools.',
   location: 'Pune, India',
   email: 'iamyashwantofficial@gmail.com',
   available: true,

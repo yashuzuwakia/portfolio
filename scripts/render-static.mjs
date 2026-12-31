@@ -13,7 +13,7 @@ if (!html.includes(emptyRoot)) {
   throw new Error('Unable to find the portfolio root in build/index.html.');
 }
 
-const projectCards = projects.map(({ id, title, description, tags, liveUrl, repoUrl }) =>
+const projectCards = projects.filter((project) => project.featured).map(({ id, title, description, tags, liveUrl, repoUrl }) =>
   element('article', { key: id },
     element('h3', null, title),
     element('p', null, description),

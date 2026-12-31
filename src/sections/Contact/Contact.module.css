@@ -174,3 +174,13 @@
     align-self: stretch;
   }
 }
+
+.copy {
+  margin: 1rem 0.75rem 0 0;
+  background: transparent;
+  border: none;
+  color: var(--accent-2);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}

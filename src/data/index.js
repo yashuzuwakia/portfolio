@@ -3,4 +3,4 @@ export { navLinks } from './navigation';
 export { about } from './about';
 export { skillGroups } from './skills';
 export { projects } from './projects';
-export { experience } from './experience';
+export { experience, highlights } from './experience';

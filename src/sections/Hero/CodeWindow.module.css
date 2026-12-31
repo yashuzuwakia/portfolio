@@ -43,6 +43,8 @@
 }
 
 .code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   padding: clamp(0.9rem, 0.6rem + 1.2vw, 1.5rem) clamp(0.8rem, 0.5rem + 1.3vw, 1.6rem)
     clamp(1rem, 0.7rem + 1.3vw, 1.75rem);
   font-family: var(--font-mono);
@@ -81,8 +83,6 @@
 
 @media (max-width: 768px) {
   .code {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
     line-height: 1.75;
   }
 }

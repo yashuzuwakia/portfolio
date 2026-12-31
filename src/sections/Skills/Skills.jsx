@@ -10,7 +10,7 @@ export default function Skills() {
         <SectionHeading
           eyebrow="Toolbox"
           title="Skills & technologies"
-          subtitle="The tools I reach for to design, build, and ship modern web products."
+          subtitle="Technologies I use at work and in my personal projects."
         />
 
         <div className={styles.grid}>
