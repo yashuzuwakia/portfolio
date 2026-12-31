@@ -17,13 +17,13 @@ export const projects = [
     title: 'VoiceNote Studio',
     category: 'Video Editor',
     description:
-      'Turn voice notes into vertical chat videos. Edit the conversation, record or import audio, trim it, and export a video with synchronized sound.',
+      'Share a song without appearing on camera, or tell a story through a text conversation. Turn voice recordings and chat messages into a vertical video.',
     tags: ['React', 'TypeScript', 'Web Audio API', 'Canvas API'],
     liveUrl: 'https://yashuzuwakia.github.io/VoiceNote-Studio/',
     repoUrl: 'https://github.com/yashuzuwakia/VoiceNote-Studio',
     featured: true,
     caseStudy:
-      'The hard part was keeping chat bubbles in sync when someone trimmed a recording. I built a timeline for the conversation and audio, used the Web Audio API for playback and drew the vertical video frames on a canvas. Creators can preview the timing before exporting.',
+      'I built VoiceNote Studio for singers who want to share their voice but feel shy about posting a performance. A cover can start with a friend asking, “Can I hear what you’ve been working on?” The singer replies with a voice note, and that exchange becomes the video. Creators can also script their own conversations. I built a shared timeline so they can trim the audio, adjust when each message appears and preview the result before exporting.',
   },
   {
     id: 'nyra',
